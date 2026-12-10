@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lucky Fruit - 1 Server Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== LOADING SCREEN 0 - 100 ==================== -->
+  <div id="loading-screen">
+    <div class="loader-ring-wrap">
+      <svg class="loader-svg" viewBox="0 0 150 150">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff9c4" />
+            <stop offset="50%" stop-color="#f6c343" />
+            <stop offset="100%" stop-color="#c67c12" />
+          </linearGradient>
+        </defs>
+        <circle class="loader-bg-circle" cx="75" cy="75" r="65" />
+        <circle id="loader-bar" class="loader-progress-circle" cx="75" cy="75" r="65" />
+      </svg>
+      <div id="loader-percent" class="loader-percent">0%</div>
+    </div>
+    <div class="loader-label">MEMUAT SERVER LUCKY FRUIT...</div>
+  </div>
+
+  <!-- ==================== MAIN GAME SCREEN ==================== -->
+  <div class="game-app">
+    <div class="bg-ornament-pattern"></div>
+    <div class="bg-gold-rays"></div>
+
+    <!-- TOP HEADER -->
+    <div class="top-header">
+      <div class="profile-cluster">
+        <div class="avatar-box" id="avatar-box" title="Klik untuk ganti foto profil">
+          <span class="avatar-placeholder" id="avatar-placeholder">👤</span>
+          <img id="avatar-img" style="display:none;" alt="Foto Profil" />
+          <input type="file" id="avatar-input" accept="image/*" style="display:none;" />
+        </div>
+        <div class="name-rect">
+          <input type="text" id="player-name" value="Player_01" maxlength="14" />
+        </div>
+        <div class="net-indicator net-good" id="net-indicator">
+          <div class="signal-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="ping-text" id="ping-text">24ms</span>
+        </div>
+      </div>
+
+      <div class="title-center">
+        <div class="game-title">
+          <span class="star">✦</span> Lucky fruit <span class="star">✦</span>
+        </div>
+        <div class="round-counter"><span id="round-number">0</span> ronde hari ini</div>
+      </div>
+
+      <div class="top-right-btns">
+        <button class="circle-icon-btn" id="btn-reset-modal" title="Waktu Reset">🕒</button>
+        <button class="circle-icon-btn" id="btn-rules-modal" title="Keterangan Game">?</button>
+      </div>
+    </div>
+
+    <!-- JACKPOT BANNER -->
+    <div class="jackpot-section">
+      <div class="jp-glow-aura"></div>
+      <span class="jp-sparkle s1">✦</span>
+      <span class="jp-sparkle s2">✧</span>
+      <span class="jp-sparkle s3">✦</span>
+      <svg class="jackpot-3d-svg" viewBox="0 0 320 56" width="236" height="42" aria-label="JACKPOT">
+        <defs>
+          <linearGradient id="jpTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF6A9" />
+            <stop offset="28%" stop-color="#FFE033" />
+            <stop offset="55%" stop-color="#FFC107" />
+            <stop offset="80%" stop-color="#FF9800" />
+            <stop offset="100%" stop-color="#E67E00" />
+          </linearGradient>
+          <linearGradient id="jpStrokeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#7A3E00" />
+            <stop offset="100%" stop-color="#4A2200" />
+          </linearGradient>
+          <linearGradient id="jpShimmerGrad" x1="-100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="50%" stop-color="rgba(255,255,235,0.92)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            <animate attributeName="x1" from="-100%" to="200%" dur="2.2s" repeatCount="indefinite" />
+            <animate attributeName="x2" from="0%" to="300%" dur="2.2s" repeatCount="indefinite" />
+          </linearGradient>
+        </defs>
+        <text x="160" y="43" text-anchor="middle" class="jp-svg-shadow">JACKPOT</text>
+        <text x="160" y="39" text-anchor="middle" class="jp-svg-stroke">JACKPOT</text>
+        <text x="160" y="39" text-anchor="middle" class="jp-svg-fill">JACKPOT</text>
+        <text x="160" y="39" text-anchor="middle" class="jp-svg-shimmer">JACKPOT</text>
+      </svg>
+      <div class="time-limited-badge">time-limited 🕒</div>
+    </div>
+
+    <!-- ARCADE MACHINE CABINET -->
+    <div class="machine-cabinet">
+      <div class="board-outer-frame" id="board-frame">
+        <div class="bulb-dots-layer" id="bulb-dots-layer"></div>
+
+        <div class="hand-pointer" id="hand-pointer">
+          <div class="fingertip-orb"></div>
+          <svg viewBox="0 0 64 64" width="46" height="46">
+            <path d="M22 10 C22 6, 28 6, 28 10 L28 28 L31 26 C34 24, 38 26, 38 30 L38 31 L41 29 C44 27, 48 29, 48 33 L48 35 L50 34 C53 33, 56 35, 56 39 L56 48 C56 56, 48 61, 38 61 L28 61 C20 61, 15 55, 13 47 L9 36 C8 32, 12 29, 15 32 L22 38 Z"
+                  fill="#fff5f5" stroke="#d8b4b4" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="24" y="55" width="26" height="7" rx="3" fill="#5c4ce6"/>
+          </svg>
+        </div>
+
+        <div class="board-grid" id="board-grid">
+          <div class="fruit-cell" data-index="0" data-fruit="orange">
+            <span class="cell-bet-badge" id="bet-badge-0">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="orange"></div>
+            <div class="win-mult">Win 5 times</div>
+          </div>
+
+          <div class="fruit-cell" data-index="1" data-fruit="lemon">
+            <span class="cell-bet-badge" id="bet-badge-1">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="lemon"></div>
+            <div class="win-mult">Win 5 times</div>
+          </div>
+
+          <div class="fruit-cell" data-index="2" data-fruit="grape">
+            <span class="cell-bet-badge" id="bet-badge-2">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="grape"></div>
+            <div class="win-mult">Win 5 times</div>
+          </div>
+
+          <div class="fruit-cell" data-index="3" data-fruit="cherry">
+            <span class="cell-bet-badge" id="bet-badge-3">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="cherry"></div>
+            <div class="win-mult">Win 5 times</div>
+          </div>
+
+          <div class="timer-cell">
+            <div class="timer-number" id="timer-display">30</div>
+          </div>
+
+          <div class="fruit-cell" data-index="4" data-fruit="apple">
+            <span class="cell-bet-badge" id="bet-badge-4">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="apple"></div>
+            <div class="win-mult">Win 10 times</div>
+          </div>
+
+          <div class="fruit-cell" data-index="5" data-fruit="watermelon">
+            <span class="cell-bet-badge" id="bet-badge-5">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="watermelon"></div>
+            <div class="win-mult">Win 15 times</div>
+          </div>
+
+          <div class="fruit-cell" data-index="6" data-fruit="mango">
+            <span class="cell-bet-badge" id="bet-badge-6">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="mango"></div>
+            <div class="win-mult">Win 25 times</div>
+          </div>
+
+          <div class="fruit-cell" data-index="7" data-fruit="strawberry">
+            <span class="cell-bet-badge" id="bet-badge-7">0</span>
+            <div class="fruit-icon-mount" data-fruit-icon="strawberry"></div>
+            <div class="win-mult">Win 45 times</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-prompt">Pilih jumlah koin emas</div>
+      <div class="chips-scroll-row" id="chips-row"></div>
+
+      <div class="arcade-buttons-row" aria-hidden="true">
+        <div class="arc-btn blue"></div>
+        <div class="arc-btn gold"></div>
+        <div class="arc-btn gold"></div>
+        <div class="arc-btn gold"></div>
+      </div>
+    </div>
+
+    <!-- HANYA TOMBOL GARIS 3 RIWAYAT SAJA DI TENGAH -->
+    <div class="menu-riwayat-row">
+      <button class="hamburger-riwayat-btn" id="btn-open-log-modal" title="Buka Riwayat Pemasangan">
+        <span class="hamburger-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Riwayat</span>
+      </button>
+    </div>
+
+    <!-- SALDO & PENGHASILAN HARI INI -->
+    <div class="wallet-panel">
+      <div class="wallet-card">
+        <div class="wallet-label">Saldo koin emas</div>
+        <div class="wallet-value-row">
+          <span class="mini-ht-coin">Ht</span>
+          <span id="balance-display">0</span>
+          <button class="plus-topup-btn" id="btn-plus-balance" title="Tambah +10.000.000 Koin">+</button>
+        </div>
+      </div>
+      <div class="wallet-card">
+        <div class="wallet-label">Penghasilan hari ini</div>
+        <div class="wallet-value-row">
+          <span class="mini-ht-coin">Ht</span>
+          <span id="daily-profit-display">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HASIL RIWAYAT BUAH -->
+    <div class="history-bar">
+      <div class="history-label">hasil:</div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+
+    <!-- ==================== POP-UP KEMENANGAN (5 DETIK) ==================== -->
+    <div class="result-overlay" id="result-overlay">
+      <div class="jackpot-vertical-banner" id="jackpot-vertical-banner">WINNING JACKPOT</div>
+      <div class="popup-status-title win" id="popup-status-title">You Win!</div>
+
+      <div class="popup-reward-box">
+        <div class="popup-fruit-slot" id="popup-fruit-slot"></div>
+        <div class="popup-coin-slot">
+          <div class="big-ht-coin">Ht</div>
+        </div>
+        <div class="popup-win-total" id="popup-win-total">0</div>
+      </div>
+
+      <div class="popup-leaderboard" id="popup-leaderboard"></div>
+    </div>
+
+    <!-- MODAL TABEL RIWAYAT PEMASANGAN & WIN -->
+    <div class="info-modal" id="log-modal">
+      <div class="info-card">
+        <h3>☰ Riwayat Pemasangan & Kemenangan</h3>
+        <div class="log-table-wrap" id="log-table-wrap">
+          <div class="empty-log-msg">Belum ada pemasangan yang tercatat.</div>
+        </div>
+        <button class="close-modal-btn" id="close-log-modal">Tutup</button>
+      </div>
+    </div>
+
+    <!-- MODAL LOGO JAM BULAT: WAKTU RESET RONDE -->
+    <div class="info-modal" id="reset-modal">
+      <div class="info-card">
+        <h3>🕒 Waktu Reset Harian</h3>
+        <p>Ronde dimulai dari <b>0</b> dan seluruh riwayat hasil serta penghasilan harian direset otomatis pada waktu reset harian:</p>
+        <div class="reset-time-box">
+          <div class="reset-target-label">Jadwal Reset Harian: <b>Pukul 04:00 Pagi</b></div>
+          <div class="reset-countdown" id="reset-countdown-text">00:00:00</div>
+          <div class="reset-sub">Sisa waktu menuju reset ronde kembali ke 0</div>
+        </div>
+        <button class="close-modal-btn" id="close-reset-modal">Tutup</button>
+      </div>
+    </div>
+
+    <!-- MODAL LOGO TANDA TANYA: KETERANGAN GAME LUCKY FRUIT -->
+    <div class="info-modal" id="rules-modal">
+      <div class="info-card">
+        <h3>Keterangan Game Lucky Fruit</h3>
+        <p><b>Lucky Fruit</b> adalah permainan tebak buah interaktif yang berjalan secara bersamaan dalam 1 server untuk semua pemain.</p>
+        <p><b>Cara Bermain:</b><br>
+          1. Pilih nominal koin emas yang tersedia di bagian bawah papan.<br>
+          2. Sentuh kotak buah pilihan Anda selama waktu pemasangan <b>30 detik</b> berlangsung.<br>
+          3. Saat waktu pemasangan berakhir, cahaya emas akan berputar selama <b>5 detik</b> untuk menentukan buah pemenang.<br>
+          4. Apabila cahaya emas berhenti pada buah yang Anda pasang, Anda memenangkan hadiah koin sesuai kelipatan yang tertera pada kotak buah tersebut.<br>
+          5. Jika fitur <b>Jackpot</b> aktif, 4 kotak buah akan menyala secara bersamaan sebagai pemenang putaran.
+        </p>
+        <button class="close-modal-btn" id="close-rules-modal">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
